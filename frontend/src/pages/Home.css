@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+    --primary: #0f3460;
+    --secondary: #e94560;
+    --accent: #00d2ff;
+    --vibrant-bg: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #533483 100%);
+}
+
+.home-container.immersive {
+    min-height: 100vh;
+    width: 100vw;
+    font-family: 'Outfit', sans-serif;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #000;
+}
+
+.hero.full-screen {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--vibrant-bg);
+    background-image: radial-gradient(circle at center, rgba(15, 52, 96, 0.4), rgba(0, 0, 0, 0.8)),
+        url('/Users/abidhasan/.gemini/antigravity/brain/945d6288-bc3d-450b-808a-84b83c65271c/homepage_hero_bg_1773100129012.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero-overlay.pulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+    animation: pulseBg 8s infinite alternate;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+}
+
+.main-title {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    background: linear-gradient(to bottom, #ffffff, #888);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+}
+
+.main-subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    margin-bottom: 3.5rem;
+    opacity: 0.85;
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.6;
+}
+
+.cta-vertical-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.cta-pill {
+    width: 100%;
+    max-width: 320px;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: white;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 100px;
+    backdrop-filter: blur(15px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cta-pill:hover {
+    background: white;
+    color: #0f3460;
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.home-footer {
+    margin-top: 3rem;
+    opacity: 0.8;
+    font-size: 1rem;
+}
+
+.register-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 0.5rem;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid transparent;
+}
+
+.register-link:hover {
+    border-bottom: 1px solid var(--accent);
+    opacity: 1;
+}
+
+@keyframes pulseBg {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .main-subtitle {
+        font-size: 1rem;
+    }
+}
