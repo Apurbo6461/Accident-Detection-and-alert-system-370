@@ -21,6 +21,7 @@ function init_sqlite_tables($pdo)
     CREATE TABLE IF NOT EXISTS doctor_assignments (assignment_id INTEGER PRIMARY KEY AUTOINCREMENT, accident_id INTEGER NOT NULL, doctor_id INTEGER NOT NULL, assigned_at DATETIME DEFAULT CURRENT_TIMESTAMP, status TEXT DEFAULT 'assigned', FOREIGN KEY (accident_id) REFERENCES accidents(accident_id), FOREIGN KEY (doctor_id) REFERENCES doctors(doctor_id));
     CREATE TABLE IF NOT EXISTS medical_records (record_id INTEGER PRIMARY KEY AUTOINCREMENT, accident_id INTEGER NOT NULL, doctor_id INTEGER NOT NULL, report_text TEXT, prescription TEXT, fee REAL DEFAULT 0.0, payment_status TEXT DEFAULT 'pending', created_at DATETIME DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (accident_id) REFERENCES accidents(accident_id), FOREIGN KEY (doctor_id) REFERENCES doctors(doctor_id));
     CREATE TABLE IF NOT EXISTS payments (payment_id INTEGER PRIMARY KEY AUTOINCREMENT, record_id INTEGER NOT NULL, amount REAL NOT NULL, payment_method TEXT DEFAULT 'card', transaction_id TEXT, payment_time DATETIME DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (record_id) REFERENCES medical_records(record_id));
+    CREATE TABLE IF NOT EXISTS patients (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, admit_date DATETIME, discharge_date DATETIME, refferd_doctor TEXT, ambulance_id INTEGER, FOREIGN KEY (ambulance_id) REFERENCES ambulances(ambulance_id));
   ");
   try {
     $pdo->exec("ALTER TABLE accidents ADD COLUMN reported_by INTEGER");
@@ -28,8 +29,15 @@ function init_sqlite_tables($pdo)
   }
   try {
     $pdo->exec("ALTER TABLE payments ADD COLUMN payment_method TEXT DEFAULT 'bkash'");
-  } catch (Exception $e) {
-  }
+  } catch (Exception $e) {}
+  try { $pdo->exec("ALTER TABLE ambulances ADD COLUMN driver_name TEXT"); } catch (Exception $e) {}
+  try { $pdo->exec("ALTER TABLE ambulances ADD COLUMN driver_number TEXT"); } catch (Exception $e) {}
+  try { $pdo->exec("ALTER TABLE hospitals ADD COLUMN city TEXT"); } catch (Exception $e) {}
+  try { $pdo->exec("ALTER TABLE hospitals ADD COLUMN street TEXT"); } catch (Exception $e) {}
+  try { $pdo->exec("ALTER TABLE hospitals ADD COLUMN road_no TEXT"); } catch (Exception $e) {}
+  try { $pdo->exec("ALTER TABLE vehicles ADD COLUMN vehicle_type TEXT"); } catch (Exception $e) {}
+  try { $pdo->exec("ALTER TABLE accidents ADD COLUMN faces_count INTEGER DEFAULT 1"); } catch (Exception $e) {}
+  try { $pdo->exec("ALTER TABLE accident_reports ADD COLUMN hospital_id INTEGER"); } catch (Exception $e) {}
   $count = $pdo->query("SELECT COUNT(*) FROM hospitals")->fetchColumn();
   if ($count == 0) {
     $pdo->exec("INSERT INTO hospitals (name, phone, email, address, lat, lng, capacity) VALUES ('City General Hospital', '555-0100', 'contact@cityhospital.com', '123 Main St', 23.7815, 90.4100, 100), ('Emergency Care Center', '555-0101', 'info@emergencycare.com', '456 Oak Ave', 23.7790, 90.4050, 50), ('Metro Medical', '555-0102', 'hello@metromedical.com', '789 Pine Rd', 23.7825, 90.4120, 75)");
