@@ -92,6 +92,12 @@ Copy `.env.example` to `.env` and adjust:
 
 - **Admin:** admin@admin.com / admin123 (Name: Admin User)
 - **User:** user@test.com / user123 (Name: user)
+-**Doctor:** doctor@hospital.com / doctor123
+-**Doctor:** cardio@hospital.com / cardio123
+-**Doctor:** trauma@hospital.com / trauma123
+-**Doctor:** neuro@hospital.com / neuro123
+
+
 
 For MySQL, run `php create-test-user.php` after `schema-additions.sql`.
 
